@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Próximamente — Tu Estratega | POSIBLE</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #EDE7DA;
+    color: #2C3327;
+  }
+
+  /* NAV */
+  .nav {
+    background: #2C3327;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: #EDE7DA;
+    letter-spacing: 2px;
+  }
+  .nav-back {
+    color: #8FB89A;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nav-back:hover { color: #EDE7DA; }
+
+  /* HERO */
+  .prox-hero {
+    background: linear-gradient(135deg, #2C3327 0%, #3d4a37 50%, #2C3327 100%);
+    padding: 60px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .prox-hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(143,184,154,0.1);
+  }
+  .prox-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(196,147,90,0.08);
+  }
+  .prox-hero-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #EDE7DA;
+    background: #C4935A;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .prox-hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 38px;
+    color: #EDE7DA;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .prox-hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: #8FB89A;
+  }
+  .prox-hero p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(237,231,218,0.7);
+    max-width: 560px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* SECTIONS */
+  .feature-section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .feature-section.reverse { direction: rtl; }
+  .feature-section.reverse > * { direction: ltr; }
+  .feature-section + .feature-section {
+    border-top: 1px solid rgba(44,51,39,0.08);
+  }
+
+  .feature-text {}
+  .feature-num {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: rgba(44,51,39,0.06);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .feature-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .feature-tag.salvia { background: rgba(143,184,154,0.2); color: #2C3327; }
+  .feature-tag.miel { background: rgba(196,147,90,0.15); color: #C4935A; }
+  .feature-tag.bosque { background: rgba(44,51,39,0.08); color: rgba(44,51,39,0.6); }
+
+  .feature-text h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 26px;
+    color: #2C3327;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .feature-text p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(44,51,39,0.65);
+    margin-bottom: 16px;
+  }
+  .feature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .feature-list li {
+    font-size: 13px;
+    color: rgba(44,51,39,0.55);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .feature-list li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: #8FB89A;
+    font-size: 10px;
+  }
+
+  /* EXAMPLE MOCKUP */
+  .feature-example {
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(44,51,39,0.06);
+    border: 1px solid rgba(44,51,39,0.06);
+  }
+  .example-header {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(44,51,39,0.35);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(44,51,39,0.06);
+  }
+
+  /* Example: Content Generator */
+  .example-post {
+    background: #f8f6f1;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .example-post-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #C4935A;
+    margin-bottom: 8px;
+  }
+  .example-post-text {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #2C3327;
+  }
+  .example-hashtags {
+    font-size: 11px;
+    color: #8FB89A;
+    margin-top: 8px;
+  }
+  .example-channels {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .example-ch {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    background: rgba(143,184,154,0.12);
+    color: #2C3327;
+  }
+
+  /* Example: Alerts */
+  .alert-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 0;
+  }
+  .alert-item + .alert-item { border-top: 1px solid rgba(44,51,39,0.06); }
+  .alert-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .alert-icon.green { background: rgba(143,184,154,0.15); }
+  .alert-icon.orange { background: rgba(196,147,90,0.15); }
+  .alert-body {}
+  .alert-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2C3327;
+    margin-bottom: 2px;
+  }
+  .alert-desc {
+    font-size: 12px;
+    color: rgba(44,51,39,0.5);
+  }
+  .alert-time {
+    font-size: 10px;
+    color: rgba(44,51,39,0.3);
+    margin-top: 4px;
+  }
+
+  /* Example: Goals */
+  .goal-item {
+    padding: 12px 0;
+  }
+  .goal-item + .goal-item { border-top: 1px solid rgba(44,51,39,0.06); }
+  .goal-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .goal-name { font-size: 13px; font-weight: 600; color: #2C3327; }
+  .goal-pct { font-size: 12px; font-weight: 600; }
+  .goal-pct.green { color: #8FB89A; }
+  .goal-pct.orange { color: #C4935A; }
+  .goal-bar {
+    height: 6px;
+    background: rgba(44,51,39,0.06);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .goal-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease;
+  }
+  .goal-fill.green { background: #8FB89A; }
+  .goal-fill.orange { background: #C4935A; }
+  .goal-sub {
+    font-size: 11px;
+    color: rgba(44,51,39,0.4);
+    margin-top: 4px;
+  }
+
+  /* Example: Score */
+  .score-wrap {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 20px;
+  }
+  .score-circle {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: conic-gradient(#8FB89A 0% 68%, rgba(44,51,39,0.06) 68% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .score-inner {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 24px;
+    color: #2C3327;
+  }
+  .score-info {}
+  .score-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2C3327;
+    margin-bottom: 4px;
+  }
+  .score-desc {
+    font-size: 12px;
+    color: rgba(44,51,39,0.5);
+    line-height: 1.5;
+  }
+  .score-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .score-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .score-row-name { font-size: 12px; color: rgba(44,51,39,0.6); }
+  .score-row-val { font-size: 12px; font-weight: 600; }
+
+  /* FOOTER CTA */
+  .prox-footer {
+    background: #2C3327;
+    padding: 48px 32px;
+    text-align: center;
+  }
+  .prox-footer h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 24px;
+    color: #EDE7DA;
+    margin-bottom: 12px;
+  }
+  .prox-footer p {
+    font-size: 14px;
+    color: rgba(237,231,218,0.6);
+    max-width: 400px;
+    margin: 0 auto 24px;
+    line-height: 1.6;
+  }
+  .prox-footer-btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #8FB89A;
+    color: #2C3327;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .prox-footer-btn:hover { background: #a0c9aa; }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .feature-section { grid-template-columns: 1fr; }
+    .feature-section.reverse { direction: ltr; }
+    .prox-hero h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="nav-logo">POSIBLE.</div>
+  <a href="javascript:history.back()" class="nav-back">← Volver a Tu Estratega</a>
+</div>
+
+<!-- HERO -->
+<div class="prox-hero">
+  <div class="prox-hero-badge">En desarrollo</div>
+  <h1>Lo que viene en<br>Tu <em>Estratega.</em></h1>
+  <p>Estamos construyendo nuevas herramientas para que tu asistente estratégico sea cada vez más útil. Acá podés ver lo que estamos preparando.</p>
+</div>
+
+<!-- FEATURE 1: GENERADOR DE CONTENIDO -->
+<div class="feature-section" id="contenido">
+  <div class="feature-text">
+    <div class="feature-num">01</div>
+    <span class="feature-tag salvia">Contenido IA</span>
+    <h2>Generador de contenido para redes</h2>
+    <p>La IA va a crear textos listos para publicar en Instagram, Facebook y WhatsApp, adaptados a tu negocio, tu tono y tu audiencia. También va a sugerir un calendario mensual de publicaciones.</p>
+    <ul class="feature-list">
+      <li>Textos para posts, stories y estados de WhatsApp</li>
+      <li>Ideas de campañas por temporada</li>
+      <li>Calendario de contenido mensual</li>
+      <li>Hashtags y llamados a la acción personalizados</li>
+    </ul>
+  </div>
+  <div class="feature-example">
+    <div class="example-header">Ejemplo — Post generado para Instagram</div>
+    <div class="example-post">
+      <div class="example-post-label">Instagram · Post</div>
+      <div class="example-post-text">¿Sabías que nuestras tortas son 100% veganas y orgánicas? Cada ingrediente es elegido con amor y consciencia. Pedí la tuya para este finde y sorprendé en tu próxima celebración 🌿🎂</div>
+      <div class="example-hashtags">#TortasVeganas #ReposteriaSaludable #HechoEnUruguay #PedidosAbiertos</div>
+    </div>
+    <div class="example-channels">
+      <span class="example-ch">📱 Instagram</span>
+      <span class="example-ch">💬 WhatsApp</span>
+      <span class="example-ch">📘 Facebook</span>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURE 2: ALERTAS PROACTIVAS -->
+<div class="feature-section reverse" id="alertas">
+  <div class="feature-text">
+    <div class="feature-num">02</div>
+    <span class="feature-tag miel">Inteligencia proactiva</span>
+    <h2>Alertas y oportunidades</h2>
+    <p>Tu Estratega va a aprender las fechas clave de tu rubro y avisarte antes de que lleguen. No vas a tener que acordarte de planificar — la IA lo hace por vos.</p>
+    <ul class="feature-list">
+      <li>Alertas por fechas comerciales (Día de la Madre, Navidad, etc.)</li>
+      <li>Sugerencias basadas en lo que funcionó antes</li>
+      <li>Notificaciones cuando hay oportunidades de venta</li>
+      <li>Recordatorios personalizados de acciones pendientes</li>
+    </ul>
+  </div>
+  <div class="feature-example">
+    <div class="example-header">Ejemplo — Alertas de Tu Estratega</div>
+    <div class="alert-item">
+      <div class="alert-icon orange">🎁</div>
+      <div class="alert-body">
+        <div class="alert-title">Se acerca el Día de la Madre</div>
+        <div class="alert-desc">El año pasado tus tortas personalizadas fueron lo más vendido. ¿Querés armar una promo especial?</div>
+        <div class="alert-time">En 18 días · 11 de mayo</div>
+      </div>
+    </div>
+    <div class="alert-item">
+      <div class="alert-icon green">📈</div>
+      <div class="alert-body">
+        <div class="alert-title">Oportunidad: temporada de fiestas de 15</div>
+        <div class="alert-desc">Septiembre-noviembre es pico de fiestas de 15. Tu margen en tortas de chocolate es el mejor. ¿Armamos una campaña?</div>
+        <div class="alert-time">En 2 meses</div>
+      </div>
+    </div>
+    <div class="alert-item">
+      <div class="alert-icon green">✅</div>
+      <div class="alert-body">
+        <div class="alert-title">Check-in quincenal</div>
+        <div class="alert-desc">¿Cómo te fue con el objetivo de esta quincena? Contame y ajustamos el plan.</div>
+        <div class="alert-time">Hoy</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURE 3: SEGUIMIENTO DE METAS -->
+<div class="feature-section" id="metas">
+  <div class="feature-text">
+    <div class="feature-num">03</div>
+    <span class="feature-tag salvia">Seguimiento</span>
+    <h2>Metas y check-ins</h2>
+    <p>Vas a poder definir objetivos trimestrales y la IA va a hacer seguimiento automático con check-ins quincenales. Si cumplís una meta, lo sabe. Si no, pregunta qué pasó y ajusta el plan.</p>
+    <ul class="feature-list">
+      <li>Objetivos trimestrales personalizados</li>
+      <li>Check-ins automáticos cada 15 días</li>
+      <li>Ajuste dinámico del plan según avances</li>
+      <li>Historial de logros y aprendizajes</li>
+    </ul>
+  </div>
+  <div class="feature-example">
+    <div class="example-header">Ejemplo — Seguimiento trimestral</div>
+    <div class="goal-item">
+      <div class="goal-top">
+        <span class="goal-name">Vender 50 tortas por mes</span>
+        <span class="goal-pct green">72%</span>
+      </div>
+      <div class="goal-bar"><div class="goal-fill green" style="width:72%"></div></div>
+      <div class="goal-sub">36 de 50 tortas vendidas en abril</div>
+    </div>
+    <div class="goal-item">
+      <div class="goal-top">
+        <span class="goal-name">Abrir canal de WhatsApp Business</span>
+        <span class="goal-pct green">100%</span>
+      </div>
+      <div class="goal-bar"><div class="goal-fill green" style="width:100%"></div></div>
+      <div class="goal-sub">Completado el 8 de abril</div>
+    </div>
+    <div class="goal-item">
+      <div class="goal-top">
+        <span class="goal-name">Publicar 3 veces por semana en IG</span>
+        <span class="goal-pct orange">45%</span>
+      </div>
+      <div class="goal-bar"><div class="goal-fill orange" style="width:45%"></div></div>
+      <div class="goal-sub">Promedio: 1.5 publicaciones por semana</div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURE 4: SCORE POSIBLE -->
+<div class="feature-section reverse" id="score">
+  <div class="feature-text">
+    <div class="feature-num">04</div>
+    <span class="feature-tag bosque">Preparación</span>
+    <h2>Score Posible</h2>
+    <p>Un indicador que mide qué tan preparado está tu negocio para crecer, acceder a nuevos canales de venta o dar el salto a mercados internacionales. Se actualiza automáticamente con tus avances.</p>
+    <ul class="feature-list">
+      <li>Puntaje general de madurez del negocio</li>
+      <li>Desglose por área: finanzas, estrategia, canales, internacional</li>
+      <li>Recomendaciones específicas para subir tu score</li>
+      <li>Requisitos para acceder a Posible Conecta y Global</li>
+    </ul>
+  </div>
+  <div class="feature-example">
+    <div class="example-header">Ejemplo — Tu Score Posible</div>
+    <div class="score-wrap">
+      <div class="score-circle">
+        <div class="score-inner">68</div>
+      </div>
+      <div class="score-info">
+        <div class="score-label">Score Posible</div>
+        <div class="score-desc">Tu negocio está bien encaminado. Enfocate en canales de venta para subir tu puntaje.</div>
+      </div>
+    </div>
+    <div class="score-items">
+      <div class="score-row">
+        <span class="score-row-name">Claridad financiera</span>
+        <span class="score-row-val" style="color:#8FB89A">92%</span>
+      </div>
+      <div class="score-row">
+        <span class="score-row-name">Estrategia definida</span>
+        <span class="score-row-val" style="color:#8FB89A">75%</span>
+      </div>
+      <div class="score-row">
+        <span class="score-row-name">Preparación para Conecta</span>
+        <span class="score-row-val" style="color:#C4935A">48%</span>
+      </div>
+      <div class="score-row">
+        <span class="score-row-name">Preparación para Global</span>
+        <span class="score-row-val" style="color:rgba(44,51,39,0.3)">20%</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="prox-footer">
+  <h2>Estamos construyendo esto para vos.</h2>
+  <p>Tu feedback del piloto nos ayuda a priorizar qué desarrollamos primero. Contanos qué te parece más útil.</p>
+  <a href="javascript:history.back()" class="prox-footer-btn">Volver a Tu Estratega →</a>
+</div>
+
+</body>
+</html>
